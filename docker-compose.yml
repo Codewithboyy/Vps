@@ -1,0 +1,93 @@
+services:
+  vps:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: root-vps
+    hostname: root-vps
+    restart: unless-stopped
+    ports:
+      - "${SSH_PORT:-2223}:22"
+    environment:
+      ROOT_PASSWORD: "${ROOT_PASSWORD:?Set ROOT_PASSWORD in .env or export it before starting}"
+    volumes:
+      - vps-data:/root
+      - /var/run/docker.sock:/var/run/docker.sock
+    cap_add:
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:false
+
+  database:
+    image: mariadb:10.11
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}"
+      MYSQL_DATABASE: panel
+      MYSQL_USER: pterodactyl
+      MYSQL_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+    volumes:
+      - panel-db:/var/lib/mysql
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - panel-cache:/data
+
+  panel:
+    image: ghcr.io/pterodactyl/panel:latest
+    restart: unless-stopped
+    depends_on:
+      - database
+      - cache
+    ports:
+      - "${PANEL_PORT:-8089}:80"
+    environment:
+      APP_URL: "${APP_URL:-http://localhost:8089}"
+      APP_TIMEZONE: "${APP_TIMEZONE:-UTC}"
+      APP_SERVICE_AUTHOR: "${APP_SERVICE_AUTHOR:-admin@example.com}"
+      APP_ENV: production
+      APP_ENVIRONMENT_ONLY: "false"
+      APP_KEY: "${APP_KEY:?Set APP_KEY in .env}"
+      CACHE_DRIVER: redis
+      SESSION_DRIVER: redis
+      QUEUE_DRIVER: redis
+      REDIS_HOST: cache
+      DB_HOST: database
+      DB_PORT: "3306"
+      DB_DATABASE: panel
+      DB_USERNAME: pterodactyl
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+      DB_SSLMODE: disable
+      MYSQL_ATTR_SSL_VERIFY_SERVER_CERT: "false"
+      TRUSTED_PROXIES: "*"
+    volumes:
+      - panel-var:/app/var
+      - panel-nginx:/etc/nginx/http.d
+      - panel-certs:/etc/letsencrypt
+      - ./docker/mariadb-client.cnf:/etc/my.cnf.d/skipssl.cnf:ro
+
+  wings:
+    image: ghcr.io/pterodactyl/wings:latest
+    container_name: pterodactyl-wings
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    command: --config /etc/pterodactyl/config.yml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/docker/volumes:/var/lib/docker/volumes
+      - /var/lib/pterodactyl:/var/lib/pterodactyl
+      - /tmp/pterodactyl:/tmp/pterodactyl
+      - ./docker/wings:/etc/pterodactyl
+
+volumes:
+  vps-data:
+  panel-db:
+  panel-cache:
+  panel-var:
+  panel-nginx:
+  panel-certs:
