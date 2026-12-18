@@ -1,0 +1,41 @@
+/* Stellar-inspired palette converted to the native Pterodactyl 2.0 token system. */
+.dark {
+  --background: #131A20;
+  --foreground: #F1F4F8;
+  --card: #1B242D;
+  --card-foreground: #F1F4F8;
+  --popover: #202B36;
+  --popover-foreground: #F1F4F8;
+  --muted: #252F3A;
+  --muted-foreground: #A8B3C0;
+  --primary: #3B6CDE;
+  --primary-foreground: #FFFFFF;
+  --secondary: #273443;
+  --secondary-foreground: #E8EDF4;
+  --accent: #244A88;
+  --accent-foreground: #F5F8FF;
+  --border: #35414E;
+  --input: #273443;
+  --ring: #5D8BFA;
+  --success: #38A169;
+  --warning: #FBA101;
+  --destructive: #AC2427;
+  --radius: 0.45rem;
+  --terminal-background: #0D1217;
+  --terminal-ansi-black: #131A20;
+  --terminal-ansi-red: #F54242;
+  --terminal-ansi-green: #14914E;
+  --terminal-ansi-yellow: #FBA101;
+  --terminal-ansi-blue: #3B6CDE;
+  --terminal-ansi-magenta: #9B7F82;
+  --terminal-ansi-cyan: #50C9C4;
+  --terminal-ansi-white: #E6EAF0;
+  --terminal-ansi-bright-black: #6C7885;
+  --terminal-ansi-bright-red: #FF5370;
+  --terminal-ansi-bright-green: #45B879;
+  --terminal-ansi-bright-yellow: #FFCB6B;
+  --terminal-ansi-bright-blue: #6F96F0;
+  --terminal-ansi-bright-magenta: #B39AA0;
+  --terminal-ansi-bright-cyan: #75DDD7;
+  --terminal-ansi-bright-white: #FFFFFF;
+}

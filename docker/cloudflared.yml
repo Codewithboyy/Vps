@@ -1,0 +1,11 @@
+tunnel: d923a4ce-c6bb-4a9c-9937-786ae5cfad11
+ingress:
+  - hostname: panel.spydr.dpdns.org
+    originRequest:
+      httpHostHeader: panel.spydr.dpdns.org
+    service: http://panel:80
+  - hostname: wings.spydr.dpdns.org
+    originRequest:
+      httpHostHeader: wings.spydr.dpdns.org
+    service: http://host.docker.internal:8080
+  - service: http_status:404

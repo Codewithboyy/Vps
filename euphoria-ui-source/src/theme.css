@@ -1,0 +1,439 @@
+@import '@pterodactyl/sdk/theme-entry.css';
+
+/* ==========================================
+   EUPHORIA — CRYSTAL GLASS EDITION
+   Premium Dark / Pink / Purple
+   ========================================== */
+
+:root {
+  --radius: 0.9rem;
+  --layout-content-width: 92rem;
+  --layout-sidebar-width: 17rem;
+  --layout-gutter: 1.25rem;
+
+  --primary: var(--euphoria-accent, #c71585);
+  --ring: color-mix(in oklab, var(--primary) 62%, transparent);
+
+  --euphoria-background-opacity: 28%;
+  --euphoria-purple: #8b5cf6;
+  --euphoria-pink: #c71585;
+}
+
+/* ==========================================
+   COLOR SYSTEM
+   ========================================== */
+
+.dark {
+  --background: #09070c;
+  --foreground: #f7eef6;
+
+  --card: #17111a;
+  --card-foreground: #f7eef6;
+
+  --popover: #211723;
+  --popover-foreground: #fff7fd;
+
+  --muted: #251b27;
+  --muted-foreground: #b6a9b5;
+
+  --primary: var(--euphoria-accent, #c71585);
+  --primary-foreground: #ffffff;
+
+  --secondary: #302333;
+  --secondary-foreground: #f7eef6;
+
+  --accent: #40203a;
+  --accent-foreground: #ffe9f7;
+
+  --border: #382638;
+  --input: #302333;
+
+  --ring: color-mix(in oklab, var(--primary) 62%, transparent);
+
+  --success: #42bd8a;
+  --warning: #e8b44d;
+  --destructive: #e45866;
+
+  --sidebar: #100b12;
+  --sidebar-foreground: #f7eef6;
+  --sidebar-accent: #291526;
+  --sidebar-accent-foreground: #ffffff;
+
+  --terminal-background: #09070c;
+}
+
+/* ==========================================
+   MAIN BACKGROUND
+   ========================================== */
+
+@layer components {
+  .euphoria-shell {
+    position: relative;
+    isolation: isolate;
+
+    background:
+      radial-gradient(ellipse at 85% 0%,
+        rgba(139, 92, 246, 0.13),
+        transparent 38rem),
+      radial-gradient(ellipse at 0% 100%,
+        rgba(199, 21, 133, 0.09),
+        transparent 34rem),
+      linear-gradient(145deg,
+        #09070c 0%,
+        #100b16 55%,
+        #09070c 100%);
+  }
+
+  /* Background image / video */
+
+  .euphoria-background-media {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    opacity: var(--euphoria-background-opacity);
+
+    pointer-events: none;
+  }
+
+  .euphoria-shell> :not(.euphoria-background-media) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========================================
+     HERO BACKGROUND
+     ======================================== */
+
+  .euphoria-hero-media {
+    position: relative;
+    z-index: 1;
+
+    height: clamp(10rem, 26vh, 19rem);
+    overflow: hidden;
+
+    background: var(--card);
+  }
+
+  .euphoria-hero-media>img,
+  .euphoria-hero-media>video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transition: transform 700ms ease;
+  }
+
+  .euphoria-hero-media:hover>img {
+    transform: scale(1.025);
+  }
+
+  .euphoria-hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+      linear-gradient(0deg,
+        rgba(9, 7, 12, 0.85),
+        transparent 75%);
+
+    pointer-events: none;
+  }
+}
+
+/* ==========================================
+   CRYSTAL GLASS — MAIN SURFACES
+   ========================================== */
+
+.euphoria-glass {
+  position: relative;
+  isolation: isolate;
+
+  border: 1px solid transparent !important;
+
+  background:
+    linear-gradient(145deg,
+      rgba(39, 23, 51, 0.58),
+      rgba(12, 9, 19, 0.48)) padding-box,
+
+    linear-gradient(135deg,
+      rgba(255, 255, 255, 0.24),
+      rgba(199, 21, 133, 0.48),
+      rgba(139, 92, 246, 0.34),
+      rgba(255, 255, 255, 0.08)) border-box !important;
+
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 20px rgba(255, 255, 255, 0.015),
+    0 0 14px rgba(199, 21, 133, 0.09),
+    0 14px 40px rgba(0, 0, 0, 0.25);
+
+  transition:
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    transform 280ms ease;
+}
+
+/* Permanent subtle glow */
+
+.euphoria-glass:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 10px rgba(199, 21, 133, 0.25),
+    0 0 28px rgba(139, 92, 246, 0.18),
+    0 18px 45px rgba(0, 0, 0, 0.32);
+}
+
+/* ==========================================
+   SIDEBAR
+   ========================================== */
+
+.euphoria-shell #euphoria-navigation {
+  background:
+    linear-gradient(145deg,
+      rgba(29, 17, 42, 0.76),
+      rgba(9, 7, 16, 0.68)) padding-box,
+
+    linear-gradient(145deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(199, 21, 133, 0.42),
+      rgba(139, 92, 246, 0.32)) border-box !important;
+
+  border: 1px solid transparent !important;
+
+  backdrop-filter: blur(30px) saturate(165%);
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+
+  box-shadow:
+    0 0 18px rgba(199, 21, 133, 0.12),
+    0 0 38px rgba(139, 92, 246, 0.08),
+    0 20px 60px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* Sidebar navigation links */
+
+.euphoria-shell #euphoria-navigation nav a {
+  border: 1px solid transparent;
+
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+}
+
+.euphoria-shell #euphoria-navigation nav a:hover {
+  background: rgba(199, 21, 133, 0.12) !important;
+
+  border-color: rgba(199, 21, 133, 0.25);
+
+  box-shadow:
+    0 0 16px rgba(199, 21, 133, 0.10);
+}
+
+/* Active navigation */
+
+.euphoria-shell #euphoria-navigation nav a[data-status="active"] {
+  background: rgba(199, 21, 133, 0.17) !important;
+
+  border-color: rgba(217, 70, 166, 0.38);
+
+  box-shadow:
+    inset 0 0 15px rgba(199, 21, 133, 0.07),
+    0 0 15px rgba(199, 21, 133, 0.12);
+}
+
+/* ==========================================
+   TOP NAVBAR
+   ========================================== */
+
+.euphoria-shell header {
+  background: rgba(10, 7, 15, 0.62) !important;
+
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+
+  border-bottom: 1px solid rgba(199, 21, 133, 0.24) !important;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.18),
+    0 1px 12px rgba(199, 21, 133, 0.06);
+}
+
+/* ==========================================
+   SERVER RESOURCE CARDS
+   ========================================== */
+
+.euphoria-glass-inset,
+.euphoria-glass .rounded-xl.border {
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+
+  background:
+    linear-gradient(145deg,
+      rgba(30, 19, 39, 0.43),
+      rgba(10, 7, 16, 0.32)) !important;
+
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 5px 18px rgba(0, 0, 0, 0.12);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+/* Resource card hover */
+
+.euphoria-glass .rounded-xl.border:hover {
+  border-color: rgba(199, 21, 133, 0.32) !important;
+
+  box-shadow:
+    0 0 14px rgba(199, 21, 133, 0.09);
+}
+
+/* ==========================================
+   USER PROFILE
+   ========================================== */
+
+.euphoria-shell #euphoria-navigation>.euphoria-glass {
+  background:
+    linear-gradient(135deg,
+      rgba(36, 20, 46, 0.65),
+      rgba(12, 9, 18, 0.58)) padding-box,
+
+    linear-gradient(135deg,
+      rgba(255, 255, 255, 0.15),
+      rgba(199, 21, 133, 0.35)) border-box !important;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.euphoria-shell button {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.euphoria-shell button:active {
+  transform: scale(0.98);
+}
+
+.euphoria-shell button:focus-visible,
+.euphoria-shell [role="button"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   INPUTS
+   ========================================== */
+
+.euphoria-shell input,
+.euphoria-shell textarea,
+.euphoria-shell select {
+  border-color: rgba(199, 21, 133, 0.20);
+
+  background: rgba(13, 9, 19, 0.65);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.euphoria-shell input:focus,
+.euphoria-shell textarea:focus,
+.euphoria-shell select:focus {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(199, 21, 133, 0.14),
+    0 0 14px rgba(199, 21, 133, 0.09);
+}
+
+/* ==========================================
+   POPOVERS & DIALOGS
+   ========================================== */
+
+.euphoria-shell [role="dialog"],
+.euphoria-shell [data-slot="popover-content"] {
+  background: rgba(20, 13, 28, 0.90);
+
+  border-color: rgba(199, 21, 133, 0.24);
+
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+
+  box-shadow:
+    0 0 25px rgba(199, 21, 133, 0.10),
+    0 20px 50px rgba(0, 0, 0, 0.30);
+}
+
+/* ==========================================
+   SCROLLBAR
+   ========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #573456 #0b0910;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b0910;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #49304f;
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ==========================================
+   TEXT SELECTION
+   ========================================== */
+
+::selection {
+  color: #ffffff;
+  background: color-mix(in srgb,
+      var(--primary) 65%,
+      transparent);
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

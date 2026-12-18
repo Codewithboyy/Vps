@@ -1,0 +1,45 @@
+/* This theme's own stylesheet, without the panel's: the build of a theme that extends it imports it. */
+:root {
+  --radius: 0.9rem;
+  --layout-content-width: 92rem;
+  --layout-sidebar-width: 17rem;
+  --layout-gutter: 1.25rem;
+  --primary: var(--euphoria-accent, #c71585);
+  --ring: color-mix(in oklab, var(--primary) 62%, transparent);
+  --euphoria-background-opacity: 28%;
+}
+
+.dark {
+  --background: #09070c;
+  --foreground: #f7eef6;
+  --card: #17111a;
+  --card-foreground: #f7eef6;
+  --popover: #211723;
+  --popover-foreground: #fff7fd;
+  --muted: #251b27;
+  --muted-foreground: #b6a9b5;
+  --primary: var(--euphoria-accent, #c71585);
+  --primary-foreground: #fff;
+  --secondary: #302333;
+  --secondary-foreground: #f7eef6;
+  --accent: #40203a;
+  --accent-foreground: #ffe9f7;
+  --border: #382638;
+  --input: #302333;
+  --ring: #ec66bd;
+  --success: #42bd8a;
+  --warning: #e8b44d;
+  --destructive: #e45866;
+  --sidebar: #100b12;
+  --sidebar-foreground: #f7eef6;
+  --sidebar-accent: #291526;
+  --sidebar-accent-foreground: #fff;
+  --terminal-background: #09070c;
+}
+
+@layer components {
+  .euphoria-shell { position: relative; isolation: isolate; background: radial-gradient(ellipse at 82% 0%, rgb(199 21 133 / 13%), transparent 35rem), radial-gradient(ellipse at 0% 100%, rgb(199 21 133 / 8%), transparent 32rem), var(--background); }
+  .euphoria-background-media { position: fixed; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: var(--euphoria-background-opacity); pointer-events: none; }
+  .euphoria-shell > :not(.euphoria-background-media) { position: relative; z-index: 1; }
+  .euphoria-glass { border: 1px solid rgb(255 255 255 / 8%); background: rgb(23 17 26 / 88%); box-shadow: 0 16px 50px rgb(0 0 0 / 24%); backdrop-filter: blur(18px); }
+}

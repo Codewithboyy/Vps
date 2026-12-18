@@ -1,0 +1,16 @@
+{
+  "id": "stellar",
+  "type": "theme",
+  "name": "Stellar",
+  "version": "1.0.0",
+  "description": "A native Pterodactyl 2.0 adaptation of the Stellar theme's blue-accented visual style.",
+  "author": "Local adaptation",
+  "requires": {
+    "panel": "^2.0.0"
+  },
+  "theme": {
+    "extends": "classic",
+    "stylesheet": "dist/theme.css",
+    "schemes": ["dark"]
+  }
+}

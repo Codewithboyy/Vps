@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/@pterodactyl/sdk/manifest.schema.json",
+  "id": "euphoria-ui",
+  "type": "theme",
+  "name": "Euphoria UI",
+  "version": "1.1.3",
+  "description": "A native Pterodactyl 2.0 UI theme inspired by Euphoria, with administrator customization settings.",
+  "author": "Local native adaptation",
+  "requires": {
+    "panel": "^2.0.0",
+    "sdk": ">=2.0.0 <3.0"
+  },
+  "ui": { "entry": "dist/client.js" },
+  "theme": {
+    "extends": "classic",
+    "stylesheet": "dist/theme.css",
+    "schemes": ["dark"],
+    "settings": {
+      "accent": { "type": "color", "label": "Accent colour", "default": "#c71585", "token": "--euphoria-accent", "tab": "Look & feel" },
+      "logo": { "type": "image", "label": "Custom panel logo", "help": "Upload a transparent PNG, SVG, WebP, or GIF logo.", "token": "--brand-logo", "tab": "Branding" },
+      "backgroundImage": { "type": "image", "label": "Background image", "help": "Optional full-screen image, up to 10 MB.", "tab": "Background" },
+      "backgroundVideo": { "type": "text", "label": "Background video URL", "help": "Optional HTTPS MP4 or WebM URL. Takes priority over the image.", "default": "", "maxLength": 500, "tab": "Background" },
+      "backgroundOpacity": { "type": "number", "label": "Background media opacity", "help": "Lower this value to keep text readable over bright media.", "default": 28, "min": 0, "max": 70, "step": 5, "unit": "%", "token": "--euphoria-background-opacity", "tab": "Background" },
+      "announcement": { "type": "text", "label": "Announcement banner", "help": "Leave empty to hide. Dismissal is remembered for the browser session.", "default": "", "maxLength": 180, "tab": "Branding" },
+      "loadingGif": { "type": "image", "label": "Loading GIF", "help": "Upload your animated GIF to show while dashboard servers connect.", "tab": "Look & feel" }
+    }
+  }
+}

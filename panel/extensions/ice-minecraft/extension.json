@@ -1,0 +1,16 @@
+{
+  "id": "ice-minecraft",
+  "type": "theme",
+  "name": "Ice Minecraft",
+  "version": "1.0.0",
+  "description": "A deep blue theme inspired by the IceMinecraft archive, adapted for Pterodactyl 2.0.",
+  "author": "Local adaptation",
+  "requires": {
+    "panel": "^2.0.0"
+  },
+  "theme": {
+    "extends": "classic",
+    "stylesheet": "dist/theme.css",
+    "schemes": ["dark"]
+  }
+}

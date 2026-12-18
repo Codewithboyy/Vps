@@ -1,0 +1,41 @@
+/* IceMinecraft palette adapted to Pterodactyl 2.0's native theme tokens. */
+.dark {
+  --background: #0D181E;
+  --foreground: #E7F3F8;
+  --card: #132537;
+  --card-foreground: #E7F3F8;
+  --popover: #132537;
+  --popover-foreground: #E7F3F8;
+  --muted: #10202C;
+  --muted-foreground: #A7BBC8;
+  --primary: #2A9BC4;
+  --primary-foreground: #06151D;
+  --secondary: #17364A;
+  --secondary-foreground: #DCECF4;
+  --accent: #0A354D;
+  --accent-foreground: #E7F3F8;
+  --border: #244356;
+  --input: #17364A;
+  --ring: #45BCE5;
+  --success: #42C99A;
+  --warning: #E8B75A;
+  --destructive: #E06C75;
+  --radius: 0.6rem;
+  --terminal-background: #081219;
+  --terminal-ansi-black: #0D181E;
+  --terminal-ansi-red: #E06C75;
+  --terminal-ansi-green: #42C99A;
+  --terminal-ansi-yellow: #E8B75A;
+  --terminal-ansi-blue: #2A9BC4;
+  --terminal-ansi-magenta: #B48EDE;
+  --terminal-ansi-cyan: #45BCE5;
+  --terminal-ansi-white: #DCECF4;
+  --terminal-ansi-bright-black: #607D8B;
+  --terminal-ansi-bright-red: #F08A91;
+  --terminal-ansi-bright-green: #67DDB3;
+  --terminal-ansi-bright-yellow: #F2CC7A;
+  --terminal-ansi-bright-blue: #64C8E8;
+  --terminal-ansi-bright-magenta: #C5A7EA;
+  --terminal-ansi-bright-cyan: #7ADAF2;
+  --terminal-ansi-bright-white: #F4FAFC;
+}
